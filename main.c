@@ -36,9 +36,10 @@ int main() {
 
     int size;
     int min, max;
+    int typeOfGen;
 
     printf("Enter count of elements in array:\n");
-    if (scanf_s("%zu", &size) != 1) {
+    if (scanf_s("%d", &size) != 1) {
         printf("Input error!\n");
         return 0;
     }
@@ -57,6 +58,12 @@ int main() {
 
     printf("Enter the maximum possible number for number generation in array:\n");
     if (scanf_s("%d", &max) != 1) {
+        printf("Input error!\n");
+        return 0;
+    }
+
+    printf("Enter the type of the array to be generated (ASC - 1, DESC - -1, rnd - 0):\n");
+    if (scanf_s("%d", &typeOfGen) != 1) {
         printf("Input error!\n");
         return 0;
     }
@@ -100,7 +107,7 @@ int main() {
     printf("\nCount of elements: %zu\nRange: from %d to %d\n\n", n, min, max);
 
     // * Creating original array
-    int *original = createRandArr(n, min, max);
+    int *original = createRandArr(n, min, max, typeOfGen);
     if (original == NULL) {
         printf("Memory allocation error!\n");
         return 0;
