@@ -36,13 +36,13 @@ int* createRandArr(size_t size, int randMin, int randMax, int type) {
         }
     }
     else if (type == -1 && size > 1) {
-        for (int i = size - 1; i >= 0; i--) {
+        for (int i = 0; i < size; i++) {
             arr[i] = randMax - (int)(i * step + 0.5);
         }
     }
     else {
         for (size_t i = 0; i < size; i++) {
-            arr[i] = randMin + rand() % (randMax - randMin + 1);
+            arr[i] = randMin + rand() % (randMax - randMin + 1) ;
         }
     }
 
