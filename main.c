@@ -110,7 +110,7 @@ int main() {
         size_t idx = selected[i];
 
         // * Memory allocation for copy of orig. array
-        int *arr = malloc(n * sizeof(int));
+        int *arr = (int*) malloc(n * sizeof(int));
         if (arr == NULL) {
             printf("Memory allocation error!\n");
             free(original);
